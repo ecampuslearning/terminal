@@ -1,4 +1,4 @@
-# Tabby Web
+# ecampuscli.Web
 
 ![](docs/screenshot.png)
 
