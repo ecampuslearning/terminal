@@ -1,8 +1,8 @@
-# terminal.Web
+# console.Web
 
 ![](docs/screenshot.png)
 
-This is the exact code that runs at https://tabby.sh. 
+This is the exact clone of the code that runs at https://tabby.sh. 
 
 # How it works
 
@@ -19,14 +19,14 @@ Tabby Web serves the [Tabby Terminal](https://github.com/Eugeny/tabby) as a web 
 You'll need:
 
 * OAuth credentials from GitHub, GitLab, Google or Microsoft for authentication.
-* For SSH and Telnet: a [`console-connection-gateway`](https://github.com/opencampus/terminal-connection-gateway) to forward traffic.
+* For SSH and Telnet: a [`terminal.connection-gateway`](https://github.com/opencampus/terminal-connection-gateway) to forward traffic.
 * Docker BuildKit: `export DOCKER_BUILDKIT=1`
 
 ```bash
     docker-compose up -e SOCIAL_AUTH_GITHUB_KEY=xxx -e SOCIAL_AUTH_GITHUB_SECRET=yyy
 ```
 
-will start Tabby Web on port 9090 with MariaDB as a storage backend.
+will start the app on port 9090 with MariaDB as a storage backend.
 
 For SSH and Telnet, once logged in, enter your connection gateway address and auth token in the settings.
 
