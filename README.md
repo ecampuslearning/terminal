@@ -1,10 +1,11 @@
-# console.Web
+# terminal.Web
 
 ![](docs/screenshot.png)
 
 This is the exact clone of the code that runs at https://tabby.sh. 
 
 # How it works
+This is meant to be a part of solutions deployed as part of the open class project for 3rd countries
 
 Tabby Web serves the [Tabby Terminal](https://github.com/Eugeny/tabby) as a web application while managing multiple config files, authentication, and providing TCP connections via a [separate gateway service](https://github.com/Eugeny/tabby-connection-gateway).
 
