@@ -1,10 +1,8 @@
-# ecampuscli.Web
+# terminal.Web
 
 ![](docs/screenshot.png)
 
-This is the exact code that runs at https://tabby.sh. In fact, it's being deployed straight out of this repository.
-
-You can use this to deploy your own copy or to make improvements - pull requests are welcome!
+This is the exact code that runs at https://tabby.sh. 
 
 # How it works
 
@@ -21,7 +19,7 @@ Tabby Web serves the [Tabby Terminal](https://github.com/Eugeny/tabby) as a web 
 You'll need:
 
 * OAuth credentials from GitHub, GitLab, Google or Microsoft for authentication.
-* For SSH and Telnet: a [`tabby-connection-gateway`](https://github.com/Eugeny/tabby-connection-gateway) to forward traffic.
+* For SSH and Telnet: a [`console-connection-gateway`](https://github.com/opencampus/terminal-connection-gateway) to forward traffic.
 * Docker BuildKit: `export DOCKER_BUILDKIT=1`
 
 ```bash
@@ -40,9 +38,9 @@ For SSH and Telnet, once logged in, enter your connection gateway address and au
 
 ## Adding Tabby app versions
 
-* `docker-compose run tabby /manage.sh add_version 1.0.163`
+* `docker-compose run console /manage.sh add_version 1.0.163`
 
-You can find the available version numbers [here](https://www.npmjs.com/package/tabby-web-container).
+You can find the available version numbers [here](https://www.npmjs.com/package/console-web-container).
 
 # Development setup
 
@@ -69,4 +67,4 @@ PORT=9000 poetry run gunicorn # optionally with --reload
 # Security
 
 * When using Tabby Web for SSH/Telnet connectivity, your traffic will pass through a hosted gateway service. It's encrypted in transit (HTTPS) and the gateway servers authenticate themselves with a certificate before connections are made. However there's a non-zero risk of a MITM if a gateway service is compromised and the attacker gains access to the service's private key.
-* You can alleviate this risk by [hosting your own gateway service](https://github.com/Eugeny/tabby-connection-gateway), or your own copy of Tabby Web altogether.
+* You can alleviate this risk by [hosting your own gateway service](https://github.com/openecampus/console-connection-gateway), or your own copy of Tabby Web altogether.
