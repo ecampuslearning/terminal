@@ -23,10 +23,15 @@ CMD ["npm", "start"]
 FROM python:3.7-alpine AS build-backend
 ARG EXTRA_DEPS
 
-RUN apk add build-base musl-dev libffi-dev openssl-dev mariadb-dev
+RUN apk add build-base musl-dev libffi-dev openssl-dev mariadb-dev bash curl
 
 WORKDIR /app
-RUN pip install -U setuptools 'cryptography>=3.0,<3.1' poetry==1.1.7
+
+# Rust (for python-cryptography)
+RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
+ENV PATH /root/.cargo/bin:$PATH
+
+RUN pip install -U setuptools cryptography==37.0.4 poetry==1.1.7
 COPY backend/pyproject.toml backend/poetry.lock ./
 RUN poetry config virtualenvs.path /venv
 RUN poetry install --no-dev --no-ansi --no-interaction
@@ -40,6 +45,8 @@ ARG BUNDLED_TABBY=1.0.187-nightly.1
 
 RUN FRONTEND_BUILD_DIR=/frontend /venv/*/bin/python ./manage.py collectstatic --noinput
 RUN APP_DIST_STORAGE=file:///app-dist /venv/*/bin/python ./manage.py add_version ${BUNDLED_TABBY}
+
+# ----
 
 FROM python:3.7-alpine AS backend
 
@@ -55,7 +62,7 @@ RUN wget https://github.com/jwilder/dockerize/releases/download/$DOCKERIZE_VERSI
     && tar -C /usr/local/bin -xzvf dockerize-linux-$DOCKERIZE_ARCH-$DOCKERIZE_VERSION.tar.gz \
     && rm dockerize-linux-$DOCKERIZE_ARCH-$DOCKERIZE_VERSION.tar.gz
 
-RUN apk add mariadb-connector-c
+RUN apk add mariadb-connector-c gcc
 
 COPY --from=build-backend /app /app
 COPY --from=build-backend /app-dist /app-dist
